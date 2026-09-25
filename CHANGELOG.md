@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Package all eleven skills as a Codex plugin with portable and compatibility
+  manifests; document native installation and Git-backed distribution.
+
 - Add optional `perf-audit` for benchmark-first performance audits across Rust,
   Go, TypeScript/JS, and shell/CLI code, pairing with `performance-reviewer`.
 

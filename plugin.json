@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cadence-lite",
+  "version": "0.2.0",
+  "description": "Portable coding workflows for planning, review, and session continuity.",
+  "author": {
+    "name": "Cameron Sjo",
+    "url": "https://github.com/cameronsjo"
+  },
+  "homepage": "https://github.com/cameronsjo/cadence-lite",
+  "repository": "https://github.com/cameronsjo/cadence-lite"
+}

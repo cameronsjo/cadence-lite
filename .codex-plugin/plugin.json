@@ -1,0 +1,25 @@
+{
+  "name": "cadence-lite",
+  "version": "0.2.0",
+  "description": "Portable coding workflows for planning, review, and session continuity.",
+  "author": {
+    "name": "Cameron Sjo",
+    "url": "https://github.com/cameronsjo"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Cadence Lite",
+    "shortDescription": "Plan, build, review, and resume coding work.",
+    "longDescription": "Eleven portable workflows for session orientation, planning, review, closeout, idea capture, backlog triage, workflow adaptation, repository improvement, pull-request writing, performance audits, and raising a task's ambition. Includes specialist review briefs for available subagents.",
+    "developerName": "Cameron Sjo",
+    "category": "Productivity",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Plan this change with Cadence Lite.",
+      "Review this branch with Cadence Lite.",
+      "Help me resume this repository."
+    ]
+  },
+  "homepage": "https://github.com/cameronsjo/cadence-lite",
+  "repository": "https://github.com/cameronsjo/cadence-lite"
+}
