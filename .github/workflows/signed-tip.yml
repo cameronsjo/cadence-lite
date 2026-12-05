@@ -42,9 +42,9 @@ jobs:
             if vgit verify-commit "$c" 2>/dev/null; then base=$c; break; fi
           done
           if [ -n "$base" ]; then
-            review="git log -p $base..$TIP"
+            review="'git log -p $base..$TIP' and 'git diff $base $TIP'"
           else
-            review="git log -p <last trusted commit>..$TIP (none found in the last 100 commits)"
+            review="'git log -p <last trusted commit>..$TIP' and 'git diff <last trusted commit> $TIP' (no trusted commit in the last 100)"
           fi
-          echo "::error title=Tip of main not signed by an allowed key::$TIP (signature status '$status') is not SSH-signed by a key in .github/allowed_signers, so consuming machines will not sync main past ${base:-an older commit}. A merge-button merge does this, because GitHub signs with its own key. To restore the sync: (1) review everything those machines have not accepted yet with '$review'; signing the tip vouches for that whole range, not just the last PR. (2) Only if it all looks right, from a machine with an allowed key push an empty signed commit on top: 'git fetch origin && git switch --detach $TIP && git commit --allow-empty -S -m \"chore: sign the tip so the dotfiles sync can verify main\" && git push origin HEAD:main'. See CONTRIBUTING.md, How changes land."
+          echo "::error title=Tip of main not signed by an allowed key::$TIP (signature status '$status') is not SSH-signed by a key in .github/allowed_signers, so consuming machines will not sync main past ${base:-an older commit}. A merge-button merge does this, because GitHub signs with its own key. To restore the sync: (1) review everything those machines have not accepted yet with $review (log -p hides merge diffs; the diff does not); signing the tip vouches for that whole range, not just the last PR. (2) Only if it all looks right, from a machine with an allowed key, sign an empty commit built from the tip's own tree, so nothing staged in your clone can ride along, and push it: 'git fetch origin && c=\$(git commit-tree -S -p $TIP -m \"chore: sign the tip so the dotfiles sync can verify main\" $TIP^{tree}) && git push origin \$c:refs/heads/main' (rejected if main has moved; start over). (3) Check that this workflow passes on the new tip. See CONTRIBUTING.md, How changes land."
           exit 1

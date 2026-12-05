@@ -19,10 +19,14 @@ runs on every push to `main` and fails when the tip is not signed by an allowed 
 so the break shows at merge time.
 
 To restore the sync, the maintainer first reviews every commit after the newest one
-the machines still accept (the workflow's error prints the `git log -p` range).
-Signing the tip vouches for that whole range, not only the last pull request. Then,
-from a machine with an allowed key, they push an empty signed commit directly onto
-`main`; the error message gives the commands. This is the one sanctioned direct push:
+the machines still accept: the workflow's error prints a `git log -p` range and a
+`git diff` (which also shows merge changes). Signing the tip vouches for that whole
+range, not only the last pull request. Then, from a machine with an allowed key, they
+sign an empty commit built with `git commit-tree` from the tip's own tree, so nothing
+staged in their clone can ride along, and push it directly onto `main`; the error
+message gives the commands. GitHub accepts that signature only if the key is also
+uploaded to the pusher's account as a signing key. Afterwards, check that the workflow
+passes on the new tip. This is the one sanctioned direct push:
 it changes no content, and the repository's only rule on `main` is the
 `require-signed-commits-on-main` ruleset, which requires signed commits and does not
 require a pull request. Every content change still goes through a reviewed pull
