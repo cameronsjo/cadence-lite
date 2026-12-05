@@ -11,9 +11,14 @@ permissions:
   contents: read
 jobs:
   signed-tip:
+    # A manual run checks main only, so its result always describes main.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 100
+          persist-credentials: false
       - name: Verify the tip is signed by an allowed key
         env:
           TIP: ${{ github.sha }}
@@ -21,12 +26,25 @@ jobs:
           # A valid signature from a key not in allowed_signers (status U)
           # must fail. Current git already fails it; gpg.minTrustLevel=fully
           # states the rule so it does not rest on that default.
-          if git -c gpg.ssh.allowedSignersFile=.github/allowed_signers \
-              -c gpg.minTrustLevel=fully verify-commit "$TIP"; then
+          vgit() {
+            git -c gpg.ssh.allowedSignersFile=.github/allowed_signers \
+              -c gpg.minTrustLevel=fully "$@"
+          }
+          if vgit verify-commit "$TIP"; then
             echo "main's tip $TIP is signed by an allowed key."
             exit 0
           fi
-          status=$(git log -1 --format=%G? "$TIP")
-          signer=$(git log -1 --format=%GS "$TIP")
-          echo "::error title=Unsigned tip of main::$TIP (signature status '$status'${signer:+, signer $signer}) is not SSH-signed by a key in .github/allowed_signers, so consuming machines will refuse to sync main. A merge-button merge does this: GitHub signs the commit with its own key. Fix: from a machine with an allowed key, run 'git fetch origin && git switch main && git merge --ff-only origin/main && git commit --allow-empty -S -m \"chore: sign the tip so the dotfiles sync can verify main\" && git push origin main', then check that this workflow passes on the new tip."
+          status=$(vgit log -1 --format=%G? "$TIP")
+          # The newest first-parent ancestor that machines would still accept:
+          # everything after it has not been vouched for by an allowed key.
+          base=""
+          for c in $(git rev-list --first-parent "$TIP"); do
+            if vgit verify-commit "$c" 2>/dev/null; then base=$c; break; fi
+          done
+          if [ -n "$base" ]; then
+            review="git log -p $base..$TIP"
+          else
+            review="git log -p <last trusted commit>..$TIP (none found in the last 100 commits)"
+          fi
+          echo "::error title=Tip of main not signed by an allowed key::$TIP (signature status '$status') is not SSH-signed by a key in .github/allowed_signers, so consuming machines will not sync main past ${base:-an older commit}. A merge-button merge does this, because GitHub signs with its own key. To restore the sync: (1) review everything those machines have not accepted yet with '$review'; signing the tip vouches for that whole range, not just the last PR. (2) Only if it all looks right, from a machine with an allowed key push an empty signed commit on top: 'git fetch origin && git switch --detach $TIP && git commit --allow-empty -S -m \"chore: sign the tip so the dotfiles sync can verify main\" && git push origin HEAD:main'. See CONTRIBUTING.md, How changes land."
           exit 1

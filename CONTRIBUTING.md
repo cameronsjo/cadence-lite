@@ -16,10 +16,20 @@ SSH-signed by a key in [`.github/allowed_signers`](.github/allowed_signers), and
 GitHub's own signature is not one of them. So after a merge-button merge, machines
 stop syncing until a signed commit lands on top. The `Signed tip of main` workflow
 runs on every push to `main` and fails when the tip is not signed by an allowed key,
-so the break shows at merge time; its error message gives the fix (push an empty
-commit signed with an allowed key). Keep `.github/allowed_signers` in step with the
-keys the consuming machines trust; a key added or removed there changes only the
-alarm, not what those machines accept.
+so the break shows at merge time.
+
+To restore the sync, the maintainer first reviews every commit after the newest one
+the machines still accept (the workflow's error prints the `git log -p` range).
+Signing the tip vouches for that whole range, not only the last pull request. Then,
+from a machine with an allowed key, they push an empty signed commit directly onto
+`main`; the error message gives the commands. This is the one sanctioned direct push:
+it changes no content, and the repository's only rule on `main` is the
+`require-signed-commits-on-main` ruleset, which requires signed commits and does not
+require a pull request. Every content change still goes through a reviewed pull
+request.
+
+Keep `.github/allowed_signers` in step with the keys the consuming machines trust; a
+key added or removed there changes only the alarm, not what those machines accept.
 
 ## What makes a good change here
 
