@@ -11,6 +11,16 @@ reviewed pull request, squash-merged on GitHub once its checks pass. The commits
 branch do not need to be signed; GitHub signs the squash commit, which satisfies the
 repository's signed-commit rule on `main`.
 
+Consuming machines are stricter than that rule: they sync `main` only when its tip is
+SSH-signed by a key in [`.github/allowed_signers`](.github/allowed_signers), and
+GitHub's own signature is not one of them. So after a merge-button merge, machines
+stop syncing until a signed commit lands on top. The `Signed tip of main` workflow
+runs on every push to `main` and fails when the tip is not signed by an allowed key,
+so the break shows at merge time; its error message gives the fix (push an empty
+commit signed with an allowed key). Keep `.github/allowed_signers` in step with the
+keys the consuming machines trust; a key added or removed there changes only the
+alarm, not what those machines accept.
+
 ## What makes a good change here
 
 Each skill is deliberately short, and length is a cost — these files are loaded into an

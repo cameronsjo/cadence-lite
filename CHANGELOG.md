@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- A `Signed tip of main` workflow fails on any push to `main` whose tip is not
+  SSH-signed by a key in `.github/allowed_signers`, so a merge-button merge that
+  would stop consuming machines from syncing shows up at merge time.
+
 - Add optional `perf-audit` for benchmark-first performance audits across Rust,
   Go, TypeScript/JS, and shell/CLI code, pairing with `performance-reviewer`.
 
