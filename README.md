@@ -7,6 +7,47 @@ The skills work without hooks, a plugin runtime, or native subagents. Optional
 agent adapters add independent review and bounded documentation work.
 Claude Code can also load the skills and core agents as one plugin (below).
 
+## Codex plugin
+
+Install the repository as a plugin to load all eleven skills and their bundled
+specialist review briefs together. The plugin uses the existing `skills/` tree;
+there is no second copy of the workflows to maintain.
+
+For local installation, follow the [personal marketplace setup](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually)
+to expose this checkout as an entry named `cadence-lite` in a marketplace named
+`personal`, then run:
+
+    codex plugin add cadence-lite@personal
+
+Start a new thread after installation. Remove separately installed copies of these
+skills to avoid loading both the standalone and plugin versions. Plugin installation
+does not register the optional native agent TOMLs; the bundled review briefs work
+with generic subagents, or use the separate native agent installer below.
+
+To distribute updates from GitHub, a personal or shared marketplace can point its
+`cadence-lite` entry at this repository using a Git source:
+
+```json
+{
+  "name": "cadence-lite",
+  "source": {
+    "source": "url",
+    "url": "https://github.com/cameronsjo/cadence-lite.git",
+    "ref": "main"
+  },
+  "policy": {
+    "installation": "AVAILABLE",
+    "authentication": "ON_INSTALL"
+  },
+  "category": "Productivity"
+}
+```
+
+The plugin manifests must be present on the selected remote ref before that entry
+can install. A local source is refreshed by reinstalling from its marketplace;
+Git-backed update behavior is controlled by Codex. Do not assume local installs
+poll GitHub automatically. See the [official plugin documentation](https://developers.openai.com/plugins/build/plugins).
+
 ## Install the skills
 
 With Node.js and Git available, install the five core skills into the current
