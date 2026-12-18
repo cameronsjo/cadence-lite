@@ -13,13 +13,14 @@
     "longDescription": "Eleven portable workflows for session orientation, planning, review, closeout, idea capture, backlog triage, workflow adaptation, repository improvement, pull-request writing, performance audits, and raising a task's ambition. Includes specialist review briefs for available subagents.",
     "developerName": "Cameron Sjo",
     "category": "Productivity",
-    "capabilities": [],
+    "capabilities": ["Read", "Write"],
     "defaultPrompt": [
       "Plan this change with Cadence Lite.",
       "Review this branch with Cadence Lite.",
       "Help me resume this repository."
     ]
   },
+  "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://github.com/cameronsjo/cadence-lite",
   "repository": "https://github.com/cameronsjo/cadence-lite"
 }

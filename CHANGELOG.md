@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Codex manifest follow-ups: declare the `Read` and `Write` capabilities, add the
+  license to both plugin manifests, pin the README's Git-source example to a
+  reviewed commit, and test that versions and skill counts stay in step.
+
 - Package all eleven skills as a Codex plugin with portable and compatibility
   manifests; document native installation and Git-backed distribution.
 
