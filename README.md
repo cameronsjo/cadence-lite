@@ -14,7 +14,8 @@ specialist review briefs together. The plugin uses the existing `skills/` tree;
 there is no second copy of the workflows to maintain. Codex reads
 `.codex-plugin/plugin.json`; the root `plugin.json` is the same plugin described
 in the portable [agent-plugins](https://agent-plugins.org) format for other hosts.
-`tests/manifest.test.mjs` keeps their version, license and skill count in step.
+`tests/manifest.test.mjs` keeps the manifests' versions and licenses, and the
+skill totals written in this README and the Codex description, in step.
 
 For local installation, follow the [personal marketplace setup](https://developers.openai.com/plugins/build/plugins#install-a-local-plugin-manually)
 to expose this checkout as an entry named `cadence-lite` in a marketplace named

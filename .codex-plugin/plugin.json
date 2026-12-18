@@ -10,7 +10,7 @@
   "interface": {
     "displayName": "Cadence Lite",
     "shortDescription": "Plan, build, review, and resume coding work.",
-    "longDescription": "Eleven portable workflows for session orientation, planning, review, closeout, idea capture, backlog triage, workflow adaptation, repository improvement, pull-request writing, performance audits, and raising a task's ambition. Includes specialist review briefs for available subagents.",
+    "longDescription": "Eleven portable workflows for session orientation, planning, review, closeout, idea capture, backlog triage, workflow adaptation, repository improvement, pull-request writing, performance audits, and raising a task's ambition. Includes specialist review briefs for available subagents. With your go-ahead, workflows also run project commands, commit and push, open pull requests and issues, and hand bounded work to subagents.",
     "developerName": "Cameron Sjo",
     "category": "Productivity",
     "capabilities": ["Read", "Write"],

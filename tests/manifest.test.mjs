@@ -27,11 +27,13 @@ test("the skill count in prose matches the skills on disk", () => {
     .filter((d) => d.isDirectory() && fs.existsSync(path.join(root, "skills", d.name, "SKILL.md"))).length;
   const word = WORDS[count];
   assert.ok(word, `no word for ${count} skills`);
-  const said = (text) => [...text.matchAll(/\b(\w+) (?:portable workflows|skills)\b/gi)]
-    .map((m) => m[1].toLowerCase()).filter((w) => WORDS.includes(w));
-  const readme = said(read("README.md"));
-  assert.ok(readme.length > 0, "README names no skill count");
-  for (const w of readme) assert.equal(w, word, `README says "${w} skills"; skills/ holds ${count}`);
-  const codex = said(json(".codex-plugin/plugin.json").interface.longDescription);
-  assert.deepEqual(codex, [word]);
+  // Only the total: "all eleven skills" in the README, and the count that opens the
+  // Codex long description. A subset ("five core skills") is not a total.
+  const asWord = (w) => (/^\d+$/.test(w) ? WORDS[Number(w)] : w.toLowerCase());
+  const readme = [...read("README.md").matchAll(/\ball\s+(\w+)\s+skills\b/gi)].map((m) => asWord(m[1]));
+  assert.ok(readme.length > 0, "README names no skill total");
+  for (const w of readme) assert.equal(w, word, `README says "all ${w} skills"; skills/ holds ${count}`);
+  const lead = /^(\w+)\s+portable workflows\b/i.exec(json(".codex-plugin/plugin.json").interface.longDescription);
+  assert.ok(lead, "the Codex long description does not open with the skill count");
+  assert.equal(asWord(lead[1]), word);
 });
